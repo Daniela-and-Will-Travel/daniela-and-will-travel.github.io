@@ -44,15 +44,15 @@ jobs:
         uses: actions/configure-pages@v6
       # Astro keys every generated image on a hash of the source file and the
       # transform options, and skips any variant already present in its cache.
-      # Restoring that cache is the difference between a ~3 minute cold build
-      # and a ~30 second warm one.
+      # Reuse unchanged variants when photos or component widths change.
+      # A new dependency lock or Astro configuration starts a fresh cache.
       - name: Restore generated images
         uses: actions/cache@v6
         with:
-          path: node_modules/.astro
-          key: astro-assets-${{ hashFiles('src/assets/img/**', 'src/components/Figure.astro', 'src/lib/images.ts') }}
+          path: .cache/astro/assets
+          key: astro-assets-v2-${{ runner.os }}-${{ hashFiles('package-lock.json', 'astro.config.mjs') }}-${{ hashFiles('src/assets/img/**', 'src/components/Figure.astro', 'src/lib/images.ts') }}
           restore-keys: |
-            astro-assets-
+            astro-assets-v2-${{ runner.os }}-${{ hashFiles('package-lock.json', 'astro.config.mjs') }}-
       - name: Install dependencies
         run: npm ci
       - name: Type-check and validate content
