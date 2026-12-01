@@ -52,7 +52,7 @@ organisational only — it never appears in the URL.
     cd daniela-and-will-travel.github.io
     ```
 
-2. **Install dependencies** — requires [Node.js](https://nodejs.org/) 22 or newer.
+2. **Install dependencies** — requires [Node.js](https://nodejs.org/) 22.23.4 or newer.
 
     ```sh
     npm install
@@ -86,9 +86,10 @@ destroys the `data-theme` the theme script sets at runtime. The repaint that
 fixes it lives in `src/scripts/site.ts` and is invisible to both the type check
 and the build, so it needs a test.
 
-The first build re-encodes every photograph and takes a few minutes. Later
-builds reuse the cache in `node_modules/.astro` and take seconds; CI restores
-that cache between runs.
+The first production build encodes responsive image variants. For repeated
+content builds, keep `.cache/astro/` between runs, including across `npm ci`.
+Astro reuses existing variants and generates missing ones. CI restores the
+image cache automatically. Use `npm run dev` for hot reload while editing.
 
 ## Writing Content
 

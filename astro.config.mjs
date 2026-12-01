@@ -8,6 +8,8 @@ import { SITE_URL } from './src/data/settings.js';
 
 export default defineConfig({
     site: SITE_URL,
+    // Keep generated images across clean dependency installs.
+    cacheDir: './.cache/astro',
 
     // Every URL on this site has always ended in a slash. Keeping that explicit
     // means internal links, feeds and the sitemap all agree with what the old

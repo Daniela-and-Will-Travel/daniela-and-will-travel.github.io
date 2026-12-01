@@ -10,7 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "clean": "rimraf dist .astro node_modules/.astro",
+    "clean": "rimraf dist .astro .cache/astro node_modules/.astro",
     "test": "node tests/theme-persistence.test.mjs && node tests/seo.test.mjs"
   },
   "author": {
